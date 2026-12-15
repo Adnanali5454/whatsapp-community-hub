@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Community Hub: Plan, schedule and analyse WhatsApp community posts, safely.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(140,70%,18%)"/>
+      <stop offset="0.55" stop-color="hsl(165,65%,26%)"/>
+      <stop offset="1" stop-color="hsl(195,70%,34%)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.6">
+      <stop offset="0" stop-color="hsl(180,90%,70%)" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="hsl(180,90%,70%)" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow)"/>
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="80" y="150" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-1.5">Community Hub</text>
+    <text x="80" y="210" font-size="28" fill="#ffffff" fill-opacity="0.85">Plan, schedule and analyse WhatsApp community posts, safely.</text>
+    <g transform="translate(80,296)"><rect width="59" height="38" rx="19" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.25"/><text x="29" y="25" text-anchor="middle" font-size="16" fill="#ffffff" fill-opacity="0.92">Hono</text></g><g transform="translate(151,296)"><rect width="96" height="38" rx="19" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.25"/><text x="48" y="25" text-anchor="middle" font-size="16" fill="#ffffff" fill-opacity="0.92">React 19</text></g><g transform="translate(258,296)"><rect width="114" height="38" rx="19" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.25"/><text x="57" y="25" text-anchor="middle" font-size="16" fill="#ffffff" fill-opacity="0.92">PostgreSQL</text></g><g transform="translate(384,296)"><rect width="86" height="38" rx="19" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.25"/><text x="43" y="25" text-anchor="middle" font-size="16" fill="#ffffff" fill-opacity="0.92">Baileys</text></g><g transform="translate(483,296)"><rect width="50" height="38" rx="19" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.25"/><text x="25" y="25" text-anchor="middle" font-size="16" fill="#ffffff" fill-opacity="0.92">MCP</text></g>
+  </g>
+  <g transform="translate(1060,120)" opacity="0.9">
+    <circle cx="60" cy="60" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="60" cy="60" r="16" fill="#ffffff" fill-opacity="0.85"/>
+  </g>
+</svg>

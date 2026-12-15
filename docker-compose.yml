@@ -1,0 +1,39 @@
+# Community Hub: PostgreSQL + API/web app + the posting worker.
+#   cp .env.example .env        (set MASTER_KEY: node scripts/gen-key.mjs)
+#   docker compose up -d --build
+# Open http://localhost:3100 and create the owner. Everything else is configured in the admin panel (Settings).
+# Run exactly ONE worker.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hub}
+      POSTGRES_DB: community_hub
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d community_hub"]
+      interval: 5s
+      retries: 20
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://hub:${DB_PASSWORD:-hub}@db:5432/community_hub
+      MASTER_KEY: ${MASTER_KEY:?set MASTER_KEY in .env (node scripts/gen-key.mjs)}
+    ports: ["127.0.0.1:${PORT:-3100}:3100"]
+    depends_on:
+      db: { condition: service_healthy }
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["node", "dist/worker/index.js"]
+    environment:
+      DATABASE_URL: postgres://hub:${DB_PASSWORD:-hub}@db:5432/community_hub
+      MASTER_KEY: ${MASTER_KEY:?set MASTER_KEY in .env (node scripts/gen-key.mjs)}
+    healthcheck: { disable: true }  # the image check probes the web port, which the worker does not serve
+    depends_on:
+      api: { condition: service_healthy }
+volumes:
+  dbdata:

@@ -1,0 +1,14 @@
+# Caddy: automatic HTTPS. Replace hub.example.com with your domain (its DNS A record must point at this server).
+#   sudo cp deploy/Caddyfile.example /etc/caddy/Caddyfile && sudo systemctl reload caddy
+hub.example.com {
+	encode gzip
+	# the app listens only on 127.0.0.1:3100 (docker-compose.yml); Caddy forwards the real client address in X-Forwarded-For
+	reverse_proxy 127.0.0.1:3100
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 20MB
+	}
+}
