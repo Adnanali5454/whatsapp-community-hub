@@ -40,6 +40,7 @@
 - [MCP server for AI assistants](#mcp-server-for-ai-assistants)
 - [Security](#security)
 - [Documentation](#documentation)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [License and credit](#license-and-credit)
 
@@ -248,6 +249,16 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 - [docs/OPERATIONS.md](docs/OPERATIONS.md): deploying, backups, upgrades, troubleshooting
 - [docs/RISKS.md](docs/RISKS.md): the ban risk, and how the safety engine reduces it
 - [docs/RESEARCH.md](docs/RESEARCH.md): the open-source WhatsApp landscape and what this project learned from it
+
+## Known limits
+
+Being upfront saves you time:
+
+- **It uses an unofficial WhatsApp protocol (Baileys), so a number can be restricted or banned.** The safety engine lowers the risk but cannot remove it. Read `docs/RISKS.md` before connecting a number you care about.
+- **Use a number you can afford to lose** while you learn how it behaves.
+- **Only message people who agreed to hear from you.** Following WhatsApp's terms and local law is your responsibility.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/whatsapp-community-hub/issues).
 
 ## Roadmap
 
