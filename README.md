@@ -26,8 +26,57 @@
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Community Hub hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Community Hub demo: the dashboard, calendar, numbers and groups, library, analytics, settings and system pages" width="88%"></a>
+  <br><sub>Screen recording (23 s). Click for the full-quality MP4. Tours the dashboard, calendar, numbers and groups, library, analytics, settings and system health.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Community Hub animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-dashboard.png"><img src="docs/assets/01-dashboard.png" alt="Dashboard"></a><br><b>Dashboard</b><br><sub>Today's posts, delivery and the health of every linked number.</sub></td><td width="50%"><a href="docs/assets/02-calendar.png"><img src="docs/assets/02-calendar.png" alt="Calendar"></a><br><b>Calendar</b><br><sub>A month of posts across groups; drag to move, plan many at once.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-numbers.png"><img src="docs/assets/03-numbers.png" alt="Numbers and groups"></a><br><b>Numbers and groups</b><br><sub>Linked numbers, their groups and which ones are switched on for posting.</sub></td><td width="50%"><a href="docs/assets/04-library.png"><img src="docs/assets/04-library.png" alt="Library"></a><br><b>Library</b><br><sub>Reusable messages, polls and media.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-analytics.png"><img src="docs/assets/05-analytics.png" alt="Analytics"></a><br><b>Analytics</b><br><sub>Delivery and read rates, best days and hours, audience growth.</sub></td><td width="50%"><a href="docs/assets/06-settings.png"><img src="docs/assets/06-settings.png" alt="Settings"></a><br><b>Settings</b><br><sub>About 60 settings, including safety limits, edited in the browser.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-activity.png"><img src="docs/assets/07-activity.png" alt="Activity log"></a><br><b>Activity log</b><br><sub>Who did what, and when.</sub></td><td width="50%"><a href="docs/assets/08-system.png"><img src="docs/assets/08-system.png" alt="System health"></a><br><b>System health</b><br><sub>Database, worker and queue status at a glance.</sub></td></tr>
+</table>
+
+### How it works
+
+You plan posts on a calendar; the API stores them in PostgreSQL; a separate worker holds the WhatsApp connections, applies the safety engine, sends at the scheduled time and records delivery results that feed the analytics.
+
+```mermaid
+flowchart LR
+  U[You: calendar, library, plans] --> API[API<br/>REST + OpenAPI]
+  API --> DB[(PostgreSQL)]
+  DB --> W[Worker<br/>scheduler]
+  W --> S{Safety engine<br/>warm-up, quiet hours,<br/>limits, duplicate guard}
+  S -- allowed --> WA[WhatsApp via Baileys]
+  S -- blocked --> Q[Held or marked Missed]
+  WA --> R[Delivery + read results]
+  R --> DB
+  DB --> A[Analytics + webhooks]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No WhatsApp number is linked and the posting worker is not running, so nothing was sent (the app shows its 'posting service is not running' notice). The numbers, groups, 97 posts and delivery results come from the repository's own demo seed script with invented data.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Community Hub](#why-community-hub)
 - [Features](#features)
 - [Architecture](#architecture)
