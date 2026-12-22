@@ -156,6 +156,8 @@ tested against a fake. Full details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.
 
 ## Quick start (Docker)
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 ```bash
 git clone https://github.com/Adnanali5454/whatsapp-community-hub.git
 cd whatsapp-community-hub
