@@ -60,5 +60,10 @@
     "vitest": "^5.0.5"
   },
   "license": "MIT",
-  "author": "Syed Ali Adnan"
+  "author": "Syed Ali Adnan",
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
 }
